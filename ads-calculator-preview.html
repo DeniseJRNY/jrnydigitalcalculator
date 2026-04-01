@@ -1,0 +1,775 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Ads ROI Calculator | JRNY Digital</title>
+    <link href="https://fonts.googleapis.com/css2?family=DM+Sans:wght@400;500;600;700&display=swap" rel="stylesheet">
+    <style>
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+        }
+
+        body {
+            font-family: 'DM Sans', sans-serif;
+            background-color: #000000;
+            color: #ffffff;
+            min-height: 100vh;
+            overflow-x: hidden;
+        }
+
+        /* Navigation */
+        nav {
+            position: absolute;
+            top: 0;
+            left: 0;
+            right: 0;
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            padding: 20px 60px;
+            z-index: 100;
+        }
+
+        .logo img {
+            height: 45px;
+        }
+
+        .nav-links {
+            display: flex;
+            align-items: center;
+            gap: 50px;
+        }
+
+        .nav-links a {
+            color: #ffffff;
+            text-decoration: none;
+            font-size: 16px;
+            font-weight: 400;
+            transition: color 0.3s ease;
+        }
+
+        .nav-links a:hover {
+            color: #F5A623;
+        }
+
+        .nav-cta {
+            background-color: #F5A623;
+            color: #000000 !important;
+            padding: 12px 24px;
+            border-radius: 8px;
+            text-decoration: none;
+            font-weight: 600;
+            font-size: 14px;
+            transition: background-color 0.3s ease;
+        }
+
+        .nav-cta:hover {
+            background-color: #e09515;
+        }
+
+        /* Hero Section */
+        .calc-hero {
+            padding: 160px 60px 60px;
+            text-align: center;
+            max-width: 900px;
+            margin: 0 auto;
+        }
+
+        .calc-hero .eyebrow {
+            display: inline-block;
+            font-size: 14px;
+            font-weight: 500;
+            color: #F5A623;
+            text-transform: uppercase;
+            letter-spacing: 2px;
+            margin-bottom: 20px;
+        }
+
+        .calc-hero h1 {
+            font-size: 52px;
+            font-weight: 500;
+            line-height: 1.15;
+            margin-bottom: 20px;
+        }
+
+        .calc-hero h1 span {
+            color: #F5A623;
+        }
+
+        .calc-hero p {
+            font-size: 18px;
+            color: rgba(255, 255, 255, 0.7);
+            line-height: 1.6;
+            max-width: 650px;
+            margin: 0 auto;
+        }
+
+        /* Calculator Container */
+        .calc-container {
+            max-width: 1100px;
+            margin: 0 auto;
+            padding: 0 60px 80px;
+        }
+
+        .calc-grid {
+            display: grid;
+            grid-template-columns: 1fr 1fr;
+            gap: 50px;
+            align-items: start;
+        }
+
+        /* Input Panel */
+        .calc-inputs {
+            background: rgba(255, 255, 255, 0.03);
+            border: 1px solid rgba(255, 255, 255, 0.08);
+            border-radius: 16px;
+            padding: 40px;
+        }
+
+        .calc-inputs h2 {
+            font-size: 22px;
+            font-weight: 600;
+            margin-bottom: 8px;
+        }
+
+        .calc-inputs .subtitle {
+            font-size: 14px;
+            color: rgba(255, 255, 255, 0.5);
+            margin-bottom: 32px;
+        }
+
+        .input-group {
+            margin-bottom: 28px;
+        }
+
+        .input-group:last-child {
+            margin-bottom: 0;
+        }
+
+        .input-label-row {
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            margin-bottom: 12px;
+        }
+
+        .input-label-row label {
+            font-size: 14px;
+            font-weight: 500;
+            color: rgba(255, 255, 255, 0.8);
+        }
+
+        .input-value-display {
+            font-size: 16px;
+            font-weight: 600;
+            color: #F5A623;
+            background: rgba(245, 166, 35, 0.1);
+            border: 1px solid rgba(245, 166, 35, 0.2);
+            border-radius: 8px;
+            padding: 4px 14px;
+            min-width: 90px;
+            text-align: center;
+        }
+
+        .input-value-display input {
+            background: transparent;
+            border: none;
+            color: #F5A623;
+            font-size: 16px;
+            font-weight: 600;
+            font-family: 'DM Sans', sans-serif;
+            width: 100%;
+            text-align: center;
+            outline: none;
+        }
+
+        /* Range Slider */
+        .range-slider {
+            -webkit-appearance: none;
+            appearance: none;
+            width: 100%;
+            height: 6px;
+            border-radius: 3px;
+            background: rgba(255, 255, 255, 0.1);
+            outline: none;
+            cursor: pointer;
+        }
+
+        .range-slider::-webkit-slider-thumb {
+            -webkit-appearance: none;
+            appearance: none;
+            width: 20px;
+            height: 20px;
+            border-radius: 50%;
+            background: #F5A623;
+            cursor: pointer;
+            box-shadow: 0 0 10px rgba(245, 166, 35, 0.4);
+            transition: box-shadow 0.2s ease;
+        }
+
+        .range-slider::-webkit-slider-thumb:hover {
+            box-shadow: 0 0 20px rgba(245, 166, 35, 0.6);
+        }
+
+        .range-slider::-moz-range-thumb {
+            width: 20px;
+            height: 20px;
+            border-radius: 50%;
+            background: #F5A623;
+            cursor: pointer;
+            border: none;
+            box-shadow: 0 0 10px rgba(245, 166, 35, 0.4);
+        }
+
+        .range-slider::-moz-range-track {
+            height: 6px;
+            border-radius: 3px;
+            background: rgba(255, 255, 255, 0.1);
+        }
+
+        .range-min-max {
+            display: flex;
+            justify-content: space-between;
+            margin-top: 6px;
+            font-size: 11px;
+            color: rgba(255, 255, 255, 0.3);
+        }
+
+        /* Results Panel */
+        .calc-results {
+            background: rgba(245, 166, 35, 0.04);
+            border: 1px solid rgba(245, 166, 35, 0.15);
+            border-radius: 16px;
+            padding: 40px;
+            position: sticky;
+            top: 120px;
+        }
+
+        .calc-results h2 {
+            font-size: 22px;
+            font-weight: 600;
+            margin-bottom: 8px;
+        }
+
+        .calc-results .subtitle {
+            font-size: 14px;
+            color: rgba(255, 255, 255, 0.5);
+            margin-bottom: 32px;
+        }
+
+        .result-item {
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            padding: 18px 0;
+            border-bottom: 1px solid rgba(255, 255, 255, 0.06);
+        }
+
+        .result-item:last-child {
+            border-bottom: none;
+            padding-bottom: 0;
+        }
+
+        .result-label {
+            font-size: 14px;
+            color: rgba(255, 255, 255, 0.6);
+            font-weight: 400;
+        }
+
+        .result-value {
+            font-size: 22px;
+            font-weight: 700;
+            color: #ffffff;
+        }
+
+        .result-item.highlight {
+            background: rgba(245, 166, 35, 0.08);
+            margin: 0 -20px;
+            padding: 20px;
+            border-radius: 12px;
+            border-bottom: none;
+            margin-top: 10px;
+        }
+
+        .result-item.highlight .result-value {
+            color: #F5A623;
+            font-size: 28px;
+        }
+
+        .result-item.highlight .result-label {
+            color: rgba(255, 255, 255, 0.8);
+            font-weight: 500;
+        }
+
+        .roas-positive { color: #4CAF50; }
+        .roas-negative { color: #f44336; }
+        .roas-neutral { color: #F5A623; }
+
+        /* CTA Section */
+        .calc-cta {
+            text-align: center;
+            padding: 60px 60px 100px;
+            max-width: 700px;
+            margin: 0 auto;
+        }
+
+        .calc-cta h2 {
+            font-size: 32px;
+            font-weight: 500;
+            margin-bottom: 16px;
+        }
+
+        .calc-cta h2 span {
+            color: #F5A623;
+        }
+
+        .calc-cta p {
+            font-size: 16px;
+            color: rgba(255, 255, 255, 0.6);
+            margin-bottom: 30px;
+            line-height: 1.6;
+        }
+
+        .calc-cta .cta-button {
+            display: inline-block;
+            background-color: #F5A623;
+            color: #000000;
+            padding: 16px 40px;
+            border-radius: 8px;
+            text-decoration: none;
+            font-weight: 600;
+            font-size: 16px;
+            transition: background-color 0.3s ease, transform 0.2s ease;
+        }
+
+        .calc-cta .cta-button:hover {
+            background-color: #e09515;
+            transform: translateY(-2px);
+        }
+
+        /* Footer */
+        footer {
+            border-top: 1px solid rgba(255, 255, 255, 0.06);
+            padding: 60px;
+        }
+
+        .footer-container {
+            max-width: 1200px;
+            margin: 0 auto;
+        }
+
+        .footer-main {
+            display: grid;
+            grid-template-columns: 2fr 1fr 1fr;
+            gap: 60px;
+            margin-bottom: 40px;
+        }
+
+        .footer-logo img {
+            height: 40px;
+            margin-bottom: 16px;
+        }
+
+        .footer-brand p {
+            font-size: 14px;
+            color: rgba(255, 255, 255, 0.5);
+            line-height: 1.6;
+        }
+
+        .footer-column h4 {
+            font-size: 14px;
+            font-weight: 600;
+            margin-bottom: 16px;
+            color: #ffffff;
+        }
+
+        .footer-column ul {
+            list-style: none;
+        }
+
+        .footer-column ul li {
+            margin-bottom: 10px;
+        }
+
+        .footer-column ul li a {
+            color: rgba(255, 255, 255, 0.5);
+            text-decoration: none;
+            font-size: 14px;
+            transition: color 0.3s ease;
+        }
+
+        .footer-column ul li a:hover {
+            color: #F5A623;
+        }
+
+        .footer-bottom {
+            border-top: 1px solid rgba(255, 255, 255, 0.06);
+            padding-top: 20px;
+            text-align: center;
+        }
+
+        .footer-bottom p {
+            font-size: 13px;
+            color: rgba(255, 255, 255, 0.3);
+        }
+
+        /* Responsive */
+        @media (max-width: 768px) {
+            nav {
+                padding: 15px 20px;
+            }
+
+            .nav-links {
+                display: none;
+            }
+
+            .calc-hero {
+                padding: 120px 20px 40px;
+            }
+
+            .calc-hero h1 {
+                font-size: 32px;
+            }
+
+            .calc-hero p {
+                font-size: 16px;
+            }
+
+            .calc-container {
+                padding: 0 20px 60px;
+            }
+
+            .calc-grid {
+                grid-template-columns: 1fr;
+                gap: 30px;
+            }
+
+            .calc-inputs,
+            .calc-results {
+                padding: 24px;
+            }
+
+            .calc-results {
+                position: static;
+            }
+
+            .result-item.highlight .result-value {
+                font-size: 22px;
+            }
+
+            .calc-cta {
+                padding: 40px 20px 80px;
+            }
+
+            .calc-cta h2 {
+                font-size: 26px;
+            }
+
+            footer {
+                padding: 40px 20px;
+            }
+
+            .footer-main {
+                grid-template-columns: 1fr;
+                gap: 30px;
+            }
+        }
+    </style>
+</head>
+<body>
+
+    <!-- Navigation -->
+    <nav>
+        <div class="logo">
+            <a href="https://jrnydigital.com.au">
+                <img src="https://ik.imagekit.io/jrnydigital/JRNY%20DIGITAL/JRNY%20logo.png" alt="JRNY Digital">
+            </a>
+        </div>
+        <div class="nav-links">
+            <a href="#">About Us</a>
+            <a href="#">Services</a>
+            <a href="#">Results</a>
+            <a href="#">Resources</a>
+        </div>
+        <a href="#" class="nav-cta">Get Free Strategy Session</a>
+    </nav>
+
+    <!-- Hero -->
+    <section class="calc-hero">
+        <span class="eyebrow">Free Tool</span>
+        <h1>Ads <span>ROI Calculator</span></h1>
+        <p>Input your key metrics below to find out your expected return on ad spend and gross profit from your advertising campaigns.</p>
+    </section>
+
+    <!-- Calculator -->
+    <section class="calc-container">
+        <div class="calc-grid">
+
+            <!-- Inputs -->
+            <div class="calc-inputs">
+                <h2>Your Metrics</h2>
+                <p class="subtitle">Adjust the sliders or type values directly</p>
+
+                <div class="input-group">
+                    <div class="input-label-row">
+                        <label for="adSpend">Monthly Ad Spend</label>
+                        <div class="input-value-display">
+                            <input type="text" id="adSpendValue" value="$5,000">
+                        </div>
+                    </div>
+                    <input type="range" id="adSpend" class="range-slider" min="500" max="200000" value="5000" step="500">
+                    <div class="range-min-max"><span>$500</span><span>$200,000</span></div>
+                </div>
+
+                <div class="input-group">
+                    <div class="input-label-row">
+                        <label for="cpc">Average Cost Per Click (CPC)</label>
+                        <div class="input-value-display">
+                            <input type="text" id="cpcValue" value="$2.00">
+                        </div>
+                    </div>
+                    <input type="range" id="cpc" class="range-slider" min="0.10" max="15" value="2" step="0.10">
+                    <div class="range-min-max"><span>$0.10</span><span>$15.00</span></div>
+                </div>
+
+                <div class="input-group">
+                    <div class="input-label-row">
+                        <label for="convRate">Conversion Rate</label>
+                        <div class="input-value-display">
+                            <input type="text" id="convRateValue" value="2.0%">
+                        </div>
+                    </div>
+                    <input type="range" id="convRate" class="range-slider" min="0.1" max="20" value="2" step="0.1">
+                    <div class="range-min-max"><span>0.1%</span><span>20%</span></div>
+                </div>
+
+                <div class="input-group">
+                    <div class="input-label-row">
+                        <label for="aov">Average Order Value</label>
+                        <div class="input-value-display">
+                            <input type="text" id="aovValue" value="$150">
+                        </div>
+                    </div>
+                    <input type="range" id="aov" class="range-slider" min="10" max="1000" value="150" step="5">
+                    <div class="range-min-max"><span>$10</span><span>$1,000</span></div>
+                </div>
+
+                <div class="input-group">
+                    <div class="input-label-row">
+                        <label for="margin">Gross Profit Margin</label>
+                        <div class="input-value-display">
+                            <input type="text" id="marginValue" value="50%">
+                        </div>
+                    </div>
+                    <input type="range" id="margin" class="range-slider" min="1" max="100" value="50" step="1">
+                    <div class="range-min-max"><span>1%</span><span>100%</span></div>
+                </div>
+            </div>
+
+            <!-- Results -->
+            <div class="calc-results">
+                <h2>Your Results</h2>
+                <p class="subtitle">Based on your inputs above</p>
+
+                <div class="result-item">
+                    <span class="result-label">Estimated Clicks</span>
+                    <span class="result-value" id="resultClicks">2,500</span>
+                </div>
+
+                <div class="result-item">
+                    <span class="result-label">Estimated Purchasers</span>
+                    <span class="result-value" id="resultPurchasers">50</span>
+                </div>
+
+                <div class="result-item">
+                    <span class="result-label">Expected Revenue</span>
+                    <span class="result-value" id="resultRevenue">$7,500</span>
+                </div>
+
+                <div class="result-item">
+                    <span class="result-label">Return On Ad Spend (ROAS)</span>
+                    <span class="result-value roas-value" id="resultROAS">1.50x</span>
+                </div>
+
+                <div class="result-item highlight">
+                    <span class="result-label">Expected Gross Profit</span>
+                    <span class="result-value" id="resultProfit">-$1,250</span>
+                </div>
+            </div>
+
+        </div>
+    </section>
+
+    <!-- CTA -->
+    <section class="calc-cta">
+        <h2>Want to <span>improve your ROAS</span>?</h2>
+        <p>Our team at JRNY Digital specialises in maximising your return on ad spend through data-driven Google Ads and Social Media campaigns.</p>
+        <a href="#" class="cta-button">Get Free Strategy Session</a>
+    </section>
+
+    <!-- Footer -->
+    <footer>
+        <div class="footer-container">
+            <div class="footer-main">
+                <div class="footer-brand">
+                    <div class="footer-logo">
+                        <img src="https://ik.imagekit.io/jrnydigital/JRNY%20DIGITAL/JRNY%20logo.png" alt="JRNY Digital">
+                    </div>
+                    <p>We're human, we're real we care about our clients. Honesty, Transparency and Results - that's our motto.</p>
+                </div>
+                <div class="footer-column">
+                    <h4>Menu</h4>
+                    <ul>
+                        <li><a href="#">Home</a></li>
+                        <li><a href="#">About Us</a></li>
+                        <li><a href="#">Privacy Policy</a></li>
+                    </ul>
+                </div>
+                <div class="footer-column">
+                    <h4>Services</h4>
+                    <ul>
+                        <li><a href="#">Social Media Ads</a></li>
+                        <li><a href="#">Google Ads</a></li>
+                        <li><a href="#">Email Marketing</a></li>
+                        <li><a href="#">SEO</a></li>
+                        <li><a href="#">Conversion Rate Optimisation</a></li>
+                    </ul>
+                </div>
+            </div>
+            <div class="footer-bottom">
+                <p>Copyright &copy; All Rights Reserved. JRNY DIGITAL Australia Pty Ltd. ABN 82 642 424 904</p>
+            </div>
+        </div>
+    </footer>
+
+    <script>
+    (function() {
+        const adSpend = document.getElementById('adSpend');
+        const cpc = document.getElementById('cpc');
+        const convRate = document.getElementById('convRate');
+        const aov = document.getElementById('aov');
+        const margin = document.getElementById('margin');
+
+        const adSpendVal = document.getElementById('adSpendValue');
+        const cpcVal = document.getElementById('cpcValue');
+        const convRateVal = document.getElementById('convRateValue');
+        const aovVal = document.getElementById('aovValue');
+        const marginVal = document.getElementById('marginValue');
+
+        const resultClicks = document.getElementById('resultClicks');
+        const resultPurchasers = document.getElementById('resultPurchasers');
+        const resultRevenue = document.getElementById('resultRevenue');
+        const resultROAS = document.getElementById('resultROAS');
+        const resultProfit = document.getElementById('resultProfit');
+
+        function formatCurrency(value) {
+            if (Math.abs(value) >= 1000) {
+                return (value < 0 ? '-' : '') + '$' + Math.abs(value).toLocaleString('en-AU', { minimumFractionDigits: 0, maximumFractionDigits: 0 });
+            }
+            return (value < 0 ? '-' : '') + '$' + Math.abs(value).toLocaleString('en-AU', { minimumFractionDigits: 0, maximumFractionDigits: 2 });
+        }
+
+        function formatNumber(value) {
+            return Math.round(value).toLocaleString('en-AU');
+        }
+
+        function calculate() {
+            const spend = parseFloat(adSpend.value);
+            const costPerClick = parseFloat(cpc.value);
+            const conversion = parseFloat(convRate.value) / 100;
+            const orderValue = parseFloat(aov.value);
+            const profitMargin = parseFloat(margin.value) / 100;
+
+            const clicks = spend / costPerClick;
+            const purchasers = clicks * conversion;
+            const revenue = purchasers * orderValue;
+            const roas = spend > 0 ? revenue / spend : 0;
+            const grossProfit = (revenue * profitMargin) - spend;
+
+            resultClicks.textContent = formatNumber(clicks);
+            resultPurchasers.textContent = formatNumber(purchasers);
+            resultRevenue.textContent = formatCurrency(revenue);
+            resultROAS.textContent = roas.toFixed(2) + 'x';
+            resultProfit.textContent = formatCurrency(grossProfit);
+
+            // Color ROAS
+            resultROAS.className = 'result-value roas-value ';
+            if (roas >= 2) {
+                resultROAS.classList.add('roas-positive');
+            } else if (roas < 1) {
+                resultROAS.classList.add('roas-negative');
+            } else {
+                resultROAS.classList.add('roas-neutral');
+            }
+
+            // Color profit
+            resultProfit.style.color = grossProfit >= 0 ? '#4CAF50' : '#f44336';
+        }
+
+        function updateSliderFill(slider) {
+            const min = parseFloat(slider.min);
+            const max = parseFloat(slider.max);
+            const val = parseFloat(slider.value);
+            const pct = ((val - min) / (max - min)) * 100;
+            slider.style.background = 'linear-gradient(to right, #F5A623 0%, #F5A623 ' + pct + '%, rgba(255,255,255,0.1) ' + pct + '%, rgba(255,255,255,0.1) 100%)';
+        }
+
+        function onSliderInput(slider, display, formatter) {
+            slider.addEventListener('input', function() {
+                display.value = formatter(slider.value);
+                updateSliderFill(slider);
+                calculate();
+            });
+        }
+
+        function onDisplayInput(display, slider, parser, formatter) {
+            display.addEventListener('change', function() {
+                const parsed = parser(display.value);
+                if (!isNaN(parsed)) {
+                    const clamped = Math.min(Math.max(parsed, parseFloat(slider.min)), parseFloat(slider.max));
+                    slider.value = clamped;
+                    display.value = formatter(clamped);
+                    updateSliderFill(slider);
+                    calculate();
+                } else {
+                    display.value = formatter(slider.value);
+                }
+            });
+
+            display.addEventListener('focus', function() {
+                display.select();
+            });
+        }
+
+        const parseMoney = v => parseFloat(v.replace(/[^0-9.]/g, ''));
+        const parsePercent = v => parseFloat(v.replace(/[^0-9.]/g, ''));
+
+        const fmtSpend = v => '$' + parseFloat(v).toLocaleString('en-AU', { minimumFractionDigits: 0, maximumFractionDigits: 0 });
+        const fmtCPC = v => '$' + parseFloat(v).toFixed(2);
+        const fmtPct = v => parseFloat(v).toFixed(1) + '%';
+        const fmtAOV = v => '$' + parseFloat(v).toLocaleString('en-AU', { minimumFractionDigits: 0, maximumFractionDigits: 0 });
+        const fmtMargin = v => Math.round(parseFloat(v)) + '%';
+
+        onSliderInput(adSpend, adSpendVal, fmtSpend);
+        onSliderInput(cpc, cpcVal, fmtCPC);
+        onSliderInput(convRate, convRateVal, fmtPct);
+        onSliderInput(aov, aovVal, fmtAOV);
+        onSliderInput(margin, marginVal, fmtMargin);
+
+        onDisplayInput(adSpendVal, adSpend, parseMoney, fmtSpend);
+        onDisplayInput(cpcVal, cpc, parseMoney, fmtCPC);
+        onDisplayInput(convRateVal, convRate, parsePercent, fmtPct);
+        onDisplayInput(aovVal, aov, parseMoney, fmtAOV);
+        onDisplayInput(marginVal, margin, parsePercent, fmtMargin);
+
+        // Init
+        [adSpend, cpc, convRate, aov, margin].forEach(updateSliderFill);
+        calculate();
+    })();
+    </script>
+
+</body>
+</html>
