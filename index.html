@@ -238,6 +238,27 @@
             color: rgba(255, 255, 255, 0.3);
         }
 
+        /* LTV Extra Inputs */
+        .ltv-inputs {
+            margin-top: 28px;
+            padding-top: 28px;
+            border-top: 1px solid rgba(255, 255, 255, 0.08);
+            display: none;
+        }
+
+        .ltv-inputs.active {
+            display: block;
+        }
+
+        .ltv-inputs-label {
+            font-size: 13px;
+            font-weight: 600;
+            color: #F5A623;
+            text-transform: uppercase;
+            letter-spacing: 1px;
+            margin-bottom: 20px;
+        }
+
         /* Results Panel */
         .calc-results {
             background: rgba(245, 166, 35, 0.04);
@@ -246,6 +267,41 @@
             padding: 40px;
             position: sticky;
             top: 120px;
+        }
+
+        /* Tabs */
+        .results-tabs {
+            display: flex;
+            gap: 0;
+            margin-bottom: 28px;
+            background: rgba(255, 255, 255, 0.05);
+            border-radius: 10px;
+            padding: 4px;
+        }
+
+        .results-tab {
+            flex: 1;
+            padding: 10px 16px;
+            text-align: center;
+            font-size: 14px;
+            font-weight: 500;
+            color: rgba(255, 255, 255, 0.5);
+            cursor: pointer;
+            border-radius: 8px;
+            transition: all 0.3s ease;
+            border: none;
+            background: transparent;
+            font-family: 'DM Sans', sans-serif;
+        }
+
+        .results-tab:hover {
+            color: rgba(255, 255, 255, 0.8);
+        }
+
+        .results-tab.active {
+            background: #F5A623;
+            color: #000000;
+            font-weight: 600;
         }
 
         .calc-results h2 {
@@ -257,7 +313,7 @@
         .calc-results .subtitle {
             font-size: 14px;
             color: rgba(255, 255, 255, 0.5);
-            margin-bottom: 32px;
+            margin-bottom: 6px;
         }
 
         .result-item {
@@ -307,6 +363,15 @@
         .roas-positive { color: #4CAF50; }
         .roas-negative { color: #f44336; }
         .roas-neutral { color: #F5A623; }
+
+        /* Tab panels */
+        .tab-panel {
+            display: none;
+        }
+
+        .tab-panel.active {
+            display: block;
+        }
 
         /* CTA Section */
         .calc-cta {
@@ -553,8 +618,8 @@
                             <input type="text" id="aovValue" value="$150">
                         </div>
                     </div>
-                    <input type="range" id="aov" class="range-slider" min="10" max="1000" value="150" step="5">
-                    <div class="range-min-max"><span>$10</span><span>$1,000</span></div>
+                    <input type="range" id="aov" class="range-slider" min="10" max="10000" value="150" step="10">
+                    <div class="range-min-max"><span>$10</span><span>$10,000</span></div>
                 </div>
 
                 <div class="input-group">
@@ -567,36 +632,103 @@
                     <input type="range" id="margin" class="range-slider" min="1" max="100" value="50" step="1">
                     <div class="range-min-max"><span>1%</span><span>100%</span></div>
                 </div>
+
+                <!-- LTV Extra Inputs -->
+                <div class="ltv-inputs" id="ltvInputs">
+                    <div class="ltv-inputs-label">Lifetime Value Metrics</div>
+
+                    <div class="input-group">
+                        <div class="input-label-row">
+                            <label for="avgPurchases">Avg. Purchases Per Customer</label>
+                            <div class="input-value-display">
+                                <input type="text" id="avgPurchasesValue" value="3">
+                            </div>
+                        </div>
+                        <input type="range" id="avgPurchases" class="range-slider" min="1" max="50" value="3" step="1">
+                        <div class="range-min-max"><span>1</span><span>50</span></div>
+                    </div>
+
+                    <div class="input-group">
+                        <div class="input-label-row">
+                            <label for="customerLifespan">Customer Lifespan (months)</label>
+                            <div class="input-value-display">
+                                <input type="text" id="customerLifespanValue" value="12">
+                            </div>
+                        </div>
+                        <input type="range" id="customerLifespan" class="range-slider" min="1" max="60" value="12" step="1">
+                        <div class="range-min-max"><span>1 mo</span><span>60 mo</span></div>
+                    </div>
+                </div>
             </div>
 
             <!-- Results -->
             <div class="calc-results">
-                <h2>Your Results</h2>
-                <p class="subtitle">Based on your inputs above</p>
-
-                <div class="result-item">
-                    <span class="result-label">Estimated Clicks</span>
-                    <span class="result-value" id="resultClicks">2,500</span>
+                <!-- Tabs -->
+                <div class="results-tabs">
+                    <button class="results-tab active" data-tab="standard">Standard</button>
+                    <button class="results-tab" data-tab="ltv">Lifetime Value</button>
                 </div>
 
-                <div class="result-item">
-                    <span class="result-label">Estimated Purchasers</span>
-                    <span class="result-value" id="resultPurchasers">50</span>
+                <!-- Standard Tab -->
+                <div class="tab-panel active" id="tab-standard">
+                    <h2>Your Results</h2>
+                    <p class="subtitle">Based on first purchase only</p>
+
+                    <div class="result-item">
+                        <span class="result-label">Estimated Clicks</span>
+                        <span class="result-value" id="resultClicks">2,500</span>
+                    </div>
+
+                    <div class="result-item">
+                        <span class="result-label">Estimated Purchasers</span>
+                        <span class="result-value" id="resultPurchasers">50</span>
+                    </div>
+
+                    <div class="result-item">
+                        <span class="result-label">Expected Revenue</span>
+                        <span class="result-value" id="resultRevenue">$7,500</span>
+                    </div>
+
+                    <div class="result-item">
+                        <span class="result-label">Return On Ad Spend (ROAS)</span>
+                        <span class="result-value roas-value" id="resultROAS">1.50x</span>
+                    </div>
+
+                    <div class="result-item highlight">
+                        <span class="result-label">Expected Gross Profit</span>
+                        <span class="result-value" id="resultProfit">-$1,250</span>
+                    </div>
                 </div>
 
-                <div class="result-item">
-                    <span class="result-label">Expected Revenue</span>
-                    <span class="result-value" id="resultRevenue">$7,500</span>
-                </div>
+                <!-- LTV Tab -->
+                <div class="tab-panel" id="tab-ltv">
+                    <h2>Lifetime Value Results</h2>
+                    <p class="subtitle">Including repeat purchases over customer lifespan</p>
 
-                <div class="result-item">
-                    <span class="result-label">Return On Ad Spend (ROAS)</span>
-                    <span class="result-value roas-value" id="resultROAS">1.50x</span>
-                </div>
+                    <div class="result-item">
+                        <span class="result-label">Estimated Customers Acquired</span>
+                        <span class="result-value" id="ltvCustomers">50</span>
+                    </div>
 
-                <div class="result-item highlight">
-                    <span class="result-label">Expected Gross Profit</span>
-                    <span class="result-value" id="resultProfit">-$1,250</span>
+                    <div class="result-item">
+                        <span class="result-label">Revenue Per Customer (LTV)</span>
+                        <span class="result-value" id="ltvPerCustomer">$450</span>
+                    </div>
+
+                    <div class="result-item">
+                        <span class="result-label">Total Lifetime Revenue</span>
+                        <span class="result-value" id="ltvRevenue">$22,500</span>
+                    </div>
+
+                    <div class="result-item">
+                        <span class="result-label">Lifetime ROAS</span>
+                        <span class="result-value roas-value" id="ltvROAS">4.50x</span>
+                    </div>
+
+                    <div class="result-item highlight">
+                        <span class="result-label">Expected Lifetime Gross Profit</span>
+                        <span class="result-value" id="ltvProfit">$6,250</span>
+                    </div>
                 </div>
             </div>
 
@@ -647,23 +779,37 @@
 
     <script>
     (function() {
+        // Sliders
         const adSpend = document.getElementById('adSpend');
         const cpc = document.getElementById('cpc');
         const convRate = document.getElementById('convRate');
         const aov = document.getElementById('aov');
         const margin = document.getElementById('margin');
+        const avgPurchases = document.getElementById('avgPurchases');
+        const customerLifespan = document.getElementById('customerLifespan');
 
+        // Display inputs
         const adSpendVal = document.getElementById('adSpendValue');
         const cpcVal = document.getElementById('cpcValue');
         const convRateVal = document.getElementById('convRateValue');
         const aovVal = document.getElementById('aovValue');
         const marginVal = document.getElementById('marginValue');
+        const avgPurchasesVal = document.getElementById('avgPurchasesValue');
+        const customerLifespanVal = document.getElementById('customerLifespanValue');
 
+        // Standard results
         const resultClicks = document.getElementById('resultClicks');
         const resultPurchasers = document.getElementById('resultPurchasers');
         const resultRevenue = document.getElementById('resultRevenue');
         const resultROAS = document.getElementById('resultROAS');
         const resultProfit = document.getElementById('resultProfit');
+
+        // LTV results
+        const ltvCustomers = document.getElementById('ltvCustomers');
+        const ltvPerCustomer = document.getElementById('ltvPerCustomer');
+        const ltvRevenue = document.getElementById('ltvRevenue');
+        const ltvROAS = document.getElementById('ltvROAS');
+        const ltvProfit = document.getElementById('ltvProfit');
 
         function formatCurrency(value) {
             if (Math.abs(value) >= 1000) {
@@ -682,7 +828,10 @@
             const conversion = parseFloat(convRate.value) / 100;
             const orderValue = parseFloat(aov.value);
             const profitMargin = parseFloat(margin.value) / 100;
+            const purchases = parseFloat(avgPurchases.value);
+            const lifespan = parseFloat(customerLifespan.value);
 
+            // Standard calculations
             const clicks = spend / costPerClick;
             const purchasers = clicks * conversion;
             const revenue = purchasers * orderValue;
@@ -697,16 +846,33 @@
 
             // Color ROAS
             resultROAS.className = 'result-value roas-value ';
-            if (roas >= 2) {
-                resultROAS.classList.add('roas-positive');
-            } else if (roas < 1) {
-                resultROAS.classList.add('roas-negative');
-            } else {
-                resultROAS.classList.add('roas-neutral');
-            }
+            if (roas >= 2) resultROAS.classList.add('roas-positive');
+            else if (roas < 1) resultROAS.classList.add('roas-negative');
+            else resultROAS.classList.add('roas-neutral');
 
             // Color profit
             resultProfit.style.color = grossProfit >= 0 ? '#4CAF50' : '#f44336';
+
+            // LTV calculations
+            const revenuePerCustomerLtv = orderValue * purchases;
+            const totalLtvRevenue = purchasers * revenuePerCustomerLtv;
+            const ltvRoasVal = spend > 0 ? totalLtvRevenue / spend : 0;
+            const ltvGrossProfit = (totalLtvRevenue * profitMargin) - spend;
+
+            ltvCustomers.textContent = formatNumber(purchasers);
+            ltvPerCustomer.textContent = formatCurrency(revenuePerCustomerLtv);
+            ltvRevenue.textContent = formatCurrency(totalLtvRevenue);
+            ltvROAS.textContent = ltvRoasVal.toFixed(2) + 'x';
+            ltvProfit.textContent = formatCurrency(ltvGrossProfit);
+
+            // Color LTV ROAS
+            ltvROAS.className = 'result-value roas-value ';
+            if (ltvRoasVal >= 2) ltvROAS.classList.add('roas-positive');
+            else if (ltvRoasVal < 1) ltvROAS.classList.add('roas-negative');
+            else ltvROAS.classList.add('roas-neutral');
+
+            // Color LTV profit
+            ltvProfit.style.color = ltvGrossProfit >= 0 ? '#4CAF50' : '#f44336';
         }
 
         function updateSliderFill(slider) {
@@ -738,35 +904,59 @@
                     display.value = formatter(slider.value);
                 }
             });
-
-            display.addEventListener('focus', function() {
-                display.select();
-            });
+            display.addEventListener('focus', function() { display.select(); });
         }
 
         const parseMoney = v => parseFloat(v.replace(/[^0-9.]/g, ''));
         const parsePercent = v => parseFloat(v.replace(/[^0-9.]/g, ''));
+        const parseNum = v => parseFloat(v.replace(/[^0-9.]/g, ''));
 
         const fmtSpend = v => '$' + parseFloat(v).toLocaleString('en-AU', { minimumFractionDigits: 0, maximumFractionDigits: 0 });
         const fmtCPC = v => '$' + parseFloat(v).toFixed(2);
         const fmtPct = v => parseFloat(v).toFixed(1) + '%';
         const fmtAOV = v => '$' + parseFloat(v).toLocaleString('en-AU', { minimumFractionDigits: 0, maximumFractionDigits: 0 });
         const fmtMargin = v => Math.round(parseFloat(v)) + '%';
+        const fmtInt = v => Math.round(parseFloat(v)).toString();
 
         onSliderInput(adSpend, adSpendVal, fmtSpend);
         onSliderInput(cpc, cpcVal, fmtCPC);
         onSliderInput(convRate, convRateVal, fmtPct);
         onSliderInput(aov, aovVal, fmtAOV);
         onSliderInput(margin, marginVal, fmtMargin);
+        onSliderInput(avgPurchases, avgPurchasesVal, fmtInt);
+        onSliderInput(customerLifespan, customerLifespanVal, fmtInt);
 
         onDisplayInput(adSpendVal, adSpend, parseMoney, fmtSpend);
         onDisplayInput(cpcVal, cpc, parseMoney, fmtCPC);
         onDisplayInput(convRateVal, convRate, parsePercent, fmtPct);
         onDisplayInput(aovVal, aov, parseMoney, fmtAOV);
         onDisplayInput(marginVal, margin, parsePercent, fmtMargin);
+        onDisplayInput(avgPurchasesVal, avgPurchases, parseNum, fmtInt);
+        onDisplayInput(customerLifespanVal, customerLifespan, parseNum, fmtInt);
+
+        // Tab switching
+        const tabs = document.querySelectorAll('.results-tab');
+        const panels = document.querySelectorAll('.tab-panel');
+        const ltvInputsDiv = document.getElementById('ltvInputs');
+
+        tabs.forEach(function(tab) {
+            tab.addEventListener('click', function() {
+                tabs.forEach(function(t) { t.classList.remove('active'); });
+                panels.forEach(function(p) { p.classList.remove('active'); });
+                tab.classList.add('active');
+                document.getElementById('tab-' + tab.dataset.tab).classList.add('active');
+
+                // Show/hide LTV inputs
+                if (tab.dataset.tab === 'ltv') {
+                    ltvInputsDiv.classList.add('active');
+                } else {
+                    ltvInputsDiv.classList.remove('active');
+                }
+            });
+        });
 
         // Init
-        [adSpend, cpc, convRate, aov, margin].forEach(updateSliderFill);
+        [adSpend, cpc, convRate, aov, margin, avgPurchases, customerLifespan].forEach(updateSliderFill);
         calculate();
     })();
     </script>
